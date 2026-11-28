@@ -8,7 +8,7 @@ The signature feature is an **interactive 8-station journey map** that tells the
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-abdelrahman-beaih-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/abdelrahman-beaih)
 
 - **GitHub:** [github.com/Abdobeaih](https://github.com/Abdobeaih)
-- **Source code:** `https://github.com/Abdobeaih/Abdelrahman-Beaih-Portfolio` <!-- TODO: replace Abdelrahman-Beaih-Portfolio with the real repository name (search and replace all occurrences in this file) -->
+- **Source code:** `https://github.com/Abdobeaih/Abdelrahman-Beaih-Portfolio`
 
 ## Stack
 
