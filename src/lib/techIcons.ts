@@ -44,7 +44,7 @@ import {
 } from '../components/icons/tech';
 import { SparkIcon } from '../components/icons';
 
-/** Group-header icons for the Toolkit section, keyed by `SkillGroup.id`. */
+// Group-header icons for the Toolkit section, keyed by SkillGroup.id
 export const skillGroupIcons: Record<string, ComponentType<IconProps>> = {
   languages: CodeIcon,
   frontend: LayoutIcon,
@@ -55,7 +55,7 @@ export const skillGroupIcons: Record<string, ComponentType<IconProps>> = {
   ai: SparkIcon,
 };
 
-/** Technology chips → icon, keyed by the lower-cased label used in `cv.ts`. */
+// Technology chips → icon, keyed by the lower-cased label used in cv.ts
 export const techIcons: Record<string, ComponentType<IconProps>> = {
   'javascript (es6+)': JavaScriptIcon,
   javascript: JavaScriptIcon,
@@ -128,7 +128,7 @@ export const techIcons: Record<string, ComponentType<IconProps>> = {
   pwa: LayoutIcon,
 };
 
-/** Resolve a technology label to its icon component, or `null` when unknown. */
+// Resolve a technology label to its icon component, or null when unknown
 export function getTechIcon(label: string): ComponentType<IconProps> | null {
   return techIcons[label.toLowerCase()] ?? null;
 }

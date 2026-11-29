@@ -30,7 +30,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {
-      /* storage may be unavailable (private mode) — ignore. */
+      // storage may be unavailable (private mode), ignore
     }
   }, [lang, dir, t]);
 

@@ -2,19 +2,16 @@ import { memo } from 'react';
 import { getTechIcon } from '../lib/techIcons';
 
 interface TechChipProps {
-  /** Technology label as written in `cv.ts`. */
+  // Technology label as written in cv.ts
   label: string;
-  /** Element to render — list items inside `<ul>`, spans elsewhere. */
+  // Element to render, list items inside <ul>, spans elsewhere
   as?: 'li' | 'span';
   className?: string;
   /** Hide from assistive tech (used for the duplicated marquee half). */
   ariaHidden?: boolean;
 }
 
-/**
- * A `.chip` for a technology. When the label maps to a known icon the mark is
- * shown before the text in the accent colour; unknown labels render text only.
- */
+// A .chip for a technology
 export const TechChip = memo(function TechChip({
   label,
   as = 'li',

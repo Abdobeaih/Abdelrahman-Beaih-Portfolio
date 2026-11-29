@@ -1,14 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Color } from 'three';
 
-/**
- * Bridge between the CSS design tokens (src/styles/tokens.css) and three.js.
- * The 3D scene must never hardcode a hex value: it reads colours exclusively
- * from here, which resolves the live CSS variables at runtime.
- *
- * Re-reads when `data-theme`, `dir` or `class` change on <html>, so switching
- * language (which flips `dir`) or rethemeing recolours the scene instantly.
- */
+// Bridge between the CSS design tokens (src/styles/tokens.css) and three.js
 export interface ThemeColors {
   accent: Color;
   bg: Color;

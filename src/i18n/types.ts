@@ -1,7 +1,4 @@
-/**
- * types.ts — shape of the UI dictionary. `en.ts` and `ar.ts` must both satisfy
- * `Dict`, so a missing Arabic string is a compile error, never a runtime gap.
- */
+// types.ts, shape of the UI dictionary
 export type Lang = 'en' | 'ar';
 
 export interface Dict {

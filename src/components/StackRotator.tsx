@@ -3,11 +3,7 @@ import { useLang } from '../i18n/context';
 
 const STACK = ['React', 'Next.js', 'Node.js', 'NestJS', 'TypeScript', 'MongoDB'];
 
-/**
- * Rotating tech-stack words under the hero name.
- * Pure CSS flip animation (see index.css .stack-flip); honors
- * prefers-reduced-motion by falling back to a static inline list.
- */
+// Rotating tech-stack words under the hero name
 function StackRotatorBase() {
   const { t } = useLang();
 

@@ -13,7 +13,7 @@ interface PathTubeProps {
   curve: CatmullRomCurve3;
   /** Completed fraction of the path (0..1) = active station progress. */
   progress: number;
-  /** When true, the first-view draw animation runs from 0 to `progress`. */
+  // When true, the first-view draw animation runs from 0 to progress
   drawOnMount: boolean;
   paused: boolean;
 }
@@ -68,7 +68,7 @@ function PathTubeBase({ curve, progress, drawOnMount, paused }: PathTubeProps) {
 
   return (
     <group>
-      {/* Remaining path — full tube in border-strong. */}
+      {/* Remaining path, full tube in border-strong */}
       <mesh geometry={baseGeometry}>
         <meshStandardMaterial
           color={borderStrong}
@@ -79,7 +79,7 @@ function PathTubeBase({ curve, progress, drawOnMount, paused }: PathTubeProps) {
         />
       </mesh>
 
-      {/* Completed path — accent emissive, drawn up to the active station. */}
+      {/* Completed path, accent emissive, drawn up to the active station */}
       <mesh geometry={accentGeometry} renderOrder={1}>
         <meshStandardMaterial
           color={accent}

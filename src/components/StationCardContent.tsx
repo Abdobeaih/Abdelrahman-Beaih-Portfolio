@@ -3,10 +3,7 @@ import { stations, type Station } from '../data/stations';
 import { pick } from '../data/cv';
 import { MapPinIcon } from './icons';
 
-/**
- * Pure DOM station card (no three/drei dependency) so both the 2D SVG fallback
- * and the 3D drei <Html> overlay can share exactly the same content + markup.
- */
+// Pure DOM station card (no three/drei dependency) so both the 2D SVG fallback and the
 export function StationCardContent({ station }: { station: Station }) {
   const { t, lang } = useLang();
   const pad = (n: number) => String(n).padStart(2, '0');

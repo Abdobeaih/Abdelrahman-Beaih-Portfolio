@@ -77,7 +77,7 @@ function StationBase({ index, position, state, onSelect }: StationProps) {
         />
       </mesh>
 
-      {/* Active pulse ring — transform/opacity only, 1.8s loop. */}
+      {/* Active pulse ring, transform/opacity only, 1.8s loop */}
       {isActive && (
         <mesh ref={pulseRef} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[0.2, 0.02, 8, 48]} />

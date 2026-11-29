@@ -1,15 +1,11 @@
-/**
- * stations.ts — the 8 journey-map stations that tell the career story.
- * Facts match AGENTS.md / PROMPT.md exactly. Prose is bilingual so no RTL fork
- * is ever needed. Geometry helpers for the winding SVG path live here too.
- */
+// stations.ts, the 8 journey-map stations that tell the career story
 import type { LocalizedText } from './cv';
 
 export interface Station {
   id: string;
   /** Station number rendered on the node, 1..8. */
   index: number;
-  /** Short label drawn on the map pill above the node (e.g. "2020", "JAN 26"). */
+  // Short label drawn on the map pill above the node (e.g. "2020", "JAN 26")
   pill: LocalizedText;
   date: LocalizedText;
   city: LocalizedText;
@@ -161,7 +157,7 @@ export const stations: Station[] = [
   },
 ];
 
-/** Normalised (0..1) node coordinates for the winding S-curve, station 1→8. */
+// Normalised (0..1) node coordinates for the winding S-curve, station 1→8
 export const STATION_POINTS: ReadonlyArray<{ x: number; y: number }> = [
   { x: 0.06, y: 0.62 },
   { x: 0.19, y: 0.3 },
@@ -185,7 +181,7 @@ export const STATION_POINTS_VERTICAL: ReadonlyArray<{ x: number; y: number }> = 
   { x: 0.66, y: 0.97 },
 ];
 
-/** Build a smooth SVG path (Catmull-Rom → cubic) through normalised points. */
+// Build a smooth SVG path (Catmull-Rom → cubic) through normalised points
 export function buildSmoothPath(
   points: ReadonlyArray<{ x: number; y: number }>,
   width: number,

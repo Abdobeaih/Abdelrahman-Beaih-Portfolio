@@ -4,18 +4,11 @@ import type { Project } from '../data/cv';
 interface ProjectCoverProps {
   project: Project;
   className?: string;
-  /**
-   * Accessible description for the screenshot. Defaults to the project name.
-   * Pass '' where a nearby label already names the project.
-   */
+  // Accessible description for the screenshot
   alt?: string;
 }
 
-/**
- * Project cover: the real screenshot from `public/` over a token-based gradient
- * with a faint grid and the project monogram. The generated art doubles as the
- * placeholder shown while the image loads and as the fallback if it fails.
- */
+// Project cover: the real screenshot from public/ over a token-based gradient with a
 export const ProjectCover = memo(function ProjectCover({
   project,
   className = '',

@@ -3,7 +3,7 @@ import { useInView } from '../hooks/useInView';
 
 interface DeferSectionProps {
   children: ReactNode;
-  /** Anchor id, kept on the wrapper so nav links/scroll-spy work before mount. */
+  // Anchor id, kept on the wrapper so nav links/scroll-spy work before mount
   id?: string;
   /** Placeholder height so the page keeps its scroll length before mount. */
   minHeight?: number;
@@ -11,11 +11,7 @@ interface DeferSectionProps {
   rootMargin?: string;
 }
 
-/**
- * Defers mounting (and therefore code-splitting downloads + render work) of a
- * below-the-fold section until it scrolls near the viewport. Keeps the initial
- * main-thread cost to only what is actually visible.
- */
+// Defers mounting (and therefore code-splitting downloads + render work) of a
 function DeferSectionBase({
   children,
   id,

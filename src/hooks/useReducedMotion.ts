@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react';
 
-/**
- * Tracks the user's `prefers-reduced-motion` setting and stays in sync if it
- * changes while the page is open. Used to short-circuit every GSAP animation.
- */
+// Tracks the user's prefers-reduced-motion setting and stays in sync if it changes
 export function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;

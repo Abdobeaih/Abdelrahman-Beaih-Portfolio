@@ -7,7 +7,7 @@ import { profile } from '../data/cv';
 const NAV_IDS = ['home', 'works', 'skills', 'timeline', 'education', 'contact'] as const;
 type NavId = (typeof NAV_IDS)[number];
 
-/** Stable array identity so `useScrollSpy` does not rebuild its observer each render. */
+// Stable array identity so useScrollSpy does not rebuild its observer each render
 const SCROLL_IDS = [...NAV_IDS];
 
 const NAV_KEYS: Record<NavId, string> = {

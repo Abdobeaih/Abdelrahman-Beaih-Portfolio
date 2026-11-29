@@ -8,7 +8,7 @@ interface StationCardProps {
   position: [number, number, number];
 }
 
-/** Floating DOM card anchored to the active 3D node (drei <Html>, no transform). */
+// Floating DOM card anchored to the active 3D node (drei <Html>, no transform)
 function StationCardBase({ station, position }: StationCardProps) {
   return (
     <Html position={position} center zIndexRange={[40, 20]} style={{ pointerEvents: 'none' }}>

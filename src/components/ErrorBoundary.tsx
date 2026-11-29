@@ -9,7 +9,7 @@ interface State {
   hasError: boolean;
 }
 
-/** Minimal error boundary used to fall back to the 2D journey map if 3D fails. */
+// Minimal error boundary used to fall back to the 2D journey map if 3D fails
 export class ErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false };
 

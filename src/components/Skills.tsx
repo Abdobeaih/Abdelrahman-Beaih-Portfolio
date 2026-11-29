@@ -31,8 +31,7 @@ function SkillsBase() {
     return [all.slice(0, half), all.slice(half)];
   }, []);
 
-  // A spotlight that walks one chip at a time around each group card,
-  // offset per card so the section shimmers instead of blinking in sync.
+  // A spotlight that walks one chip at a time around each group card
   const [pulse, setPulse] = useState(0);
   useEffect(() => {
     if (reduced) return undefined;

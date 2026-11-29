@@ -1,9 +1,4 @@
-/**
- * cv.ts — the single source of truth for every FACT on this site.
- * Nothing here may be invented. All values are taken verbatim from the CV.
- * Prose that needs translation lives in `src/i18n/{en,ar}.ts`, keyed by the ids
- * defined here. UI chrome also lives in i18n.
- */
+// cv.ts, the single source of truth for every FACT on this site
 
 /** A value that exists in both site languages. */
 export interface LocalizedText {
@@ -28,17 +23,13 @@ export const profile = {
     github: 'https://github.com/Abdobeaih',
     portfolio: 'https://abdelrahman-beaih-portfolio.vercel.app',
   },
-  /**
-   * TODO: paste the hosted resume PDF URL here (e.g. '/Abdelrahman-Beaih-CV.pdf')
-   * when available. While empty, the Resume buttons fall back to an email
-   * request so nothing is ever invented.
-   */
+  // TODO: paste the hosted resume PDF URL here
   resumeUrl: 'https://drive.google.com/file/d/1n6gDhp66Fl44USdPUT-e0rYoME53GjSd/view?usp=drive_link',
 } as const;
 
 export const whatsappLink = `https://wa.me/${profile.phoneE164.replace('+', '')}`;
 
-/** Headline counters — numbers only; labels come from i18n. */
+// Headline counters, numbers only; labels come from i18n
 export interface Stat {
   id: string;
   value: number;
@@ -61,7 +52,7 @@ export interface Project {
   live?: string;
   /** Public source repository. Omitted for proprietary products. */
   code?: string;
-  /** Cover screenshot served from `public/`. Falls back to the generated art. */
+  // Cover screenshot served from public/
   image: string;
   /** Two glyphs used for the generated cover art fallback. */
   monogram: string;
@@ -150,7 +141,7 @@ export const projects: Project[] = [
   },
 ];
 
-/** Skill groups — ids drive i18n titles; items are technical nouns (invariant). */
+// Skill groups, ids drive i18n titles; items are technical nouns (invariant)
 export interface SkillGroup {
   id: string;
   items: string[];

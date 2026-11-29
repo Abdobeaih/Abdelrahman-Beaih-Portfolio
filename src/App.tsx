@@ -6,8 +6,7 @@ import { Hero } from './components/Hero';
 import { Footer } from './components/Footer';
 import { DeferSection } from './components/DeferSection';
 
-// Every scroll-animated section is code-split and only fetched when first
-// needed, which also keeps GSAP/ScrollTrigger out of the initial JS graph.
+// Every scroll-animated section is code-split and only fetched when first // needed
 const StatsStrip = lazy(() =>
   import('./components/StatsStrip').then((m) => ({ default: m.StatsStrip })),
 );

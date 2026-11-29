@@ -1,10 +1,4 @@
-/**
- * theme.ts — dark/light theme state.
- * Dark+gold is the default identity; light mode is opt-in and persisted.
- * The <html data-theme> attribute is the single switch: tokens.css holds both
- * palettes, and an inline script in index.html applies the saved choice before
- * first paint so there is no flash.
- */
+// theme.ts, dark/light theme state
 
 export type Theme = 'dark' | 'light';
 
@@ -20,7 +14,7 @@ export function applyTheme(theme: Theme): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, theme);
   } catch {
-    /* private mode etc. — the attribute still flips for this session */
+    // private mode etc., the attribute still flips for this session
   }
 }
 

@@ -7,11 +7,7 @@ interface TermLine {
   out: string;
 }
 
-/**
- * The stack story as a living terminal. Each line types itself out, prints its
- * output, then the next runs; when the script ends the session restarts.
- * Code stays English in both languages — it is literal shell, not prose.
- */
+// The stack story as a living terminal
 const SCRIPT: TermLine[] = [
   { cmd: 'whoami', out: 'abdelrahman.beaih — full-stack MERN developer' },
   { cmd: 'npm run build', out: '✓ react · typescript · node · mongodb — production ready' },
@@ -23,9 +19,7 @@ function StackTerminalBase() {
   const { t } = useLang();
   const reduced = useReducedMotion();
 
-  // done  = lines fully printed (cmd + out)
-  // typed = chars typed of the current command
-  // out   = current line's output visible
+  // done = lines fully printed (cmd + out) // typed = chars typed of the current command
   const [done, setDone] = useState(0);
   const [typed, setTyped] = useState(0);
   const [out, setOut] = useState(false);
@@ -35,7 +29,7 @@ function StackTerminalBase() {
     let id: ReturnType<typeof setTimeout>;
 
     if (done >= SCRIPT.length) {
-      // Session complete — hold, then restart fresh.
+      // Session complete, hold, then restart fresh
       id = setTimeout(() => {
         setDone(0);
         setTyped(0);

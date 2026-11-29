@@ -15,10 +15,7 @@ function format(n: number) {
   return n.toLocaleString('en-US');
 }
 
-/**
- * Serif accent number that counts up the first time it scrolls into view.
- * Falls back to the final value instantly under reduced motion.
- */
+// Serif accent number that counts up the first time it scrolls into view
 export const Counter = memo(function Counter({
   value,
   suffix = '',

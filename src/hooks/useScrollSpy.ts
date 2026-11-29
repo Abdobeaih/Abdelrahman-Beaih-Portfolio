@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react';
 
-/**
- * Returns the id of the section currently occupying the vertical middle band of
- * the viewport, so the navbar can highlight the active link.
- */
+// Returns the id of the section currently occupying the vertical middle band of the
 export function useScrollSpy(ids: string[]): string {
   const [active, setActive] = useState(ids[0] ?? '');
 

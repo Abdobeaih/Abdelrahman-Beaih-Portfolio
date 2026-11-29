@@ -3,16 +3,11 @@ import { gsap } from '../lib/gsap';
 import { readTheme, toggleTheme, type Theme } from '../lib/theme';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-/**
- * PullCord — the lamp-cord theme switch.
- * A gold-tipped cord hangs from the top edge of the page. Pull it down past
- * the snap point (or click / press Enter) and the light snaps on (light mode)
- * or off (dark mode), with a springy recoil. Dark+gold stays the default.
- */
+// PullCord, the lamp-cord theme switch
 
-const REST = 88; // px — cord length at rest
-const SNAP = 44; // px — extra pull needed to trigger
-const MAX = 170; // px — hard stop for the stretch
+const REST = 88; // px, cord length at rest
+const SNAP = 44; // px, extra pull needed to trigger
+const MAX = 170; // px, hard stop for the stretch
 
 function PullCordBase() {
   const [theme, setTheme] = useState<Theme>('dark');
@@ -37,7 +32,7 @@ function PullCordBase() {
     (snap: boolean) => {
       const obj = { x: stretch.current };
       if (snap) {
-        // Quick dip past the snap point, then elastic settle — the lamp "click".
+        // Quick dip past the snap point, then elastic settle, the lamp "click"
         gsap
           .timeline({
             onUpdate: () => render(obj.x),

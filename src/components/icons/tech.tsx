@@ -17,7 +17,7 @@ const base = {
 
 const solid = { ...base, fill: 'currentColor', stroke: 'none' };
 
-/** Rounded tile with a short label — used for the lettered technology marks. */
+// Rounded tile with a short label, used for the lettered technology marks
 function LetterMark({ label, size = 8.6, ...props }: IconProps & { label: string; size?: number }) {
   return (
     <svg {...base} {...props}>
@@ -39,9 +39,7 @@ function LetterMark({ label, size = 8.6, ...props }: IconProps & { label: string
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* Languages                                                                  */
-/* -------------------------------------------------------------------------- */
+// Languages
 
 export function JavaScriptIcon(props: IconProps) {
   return <LetterMark label="JS" {...props} />;
@@ -69,9 +67,7 @@ export function Css3Icon(props: IconProps) {
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* Frontend                                                                   */
-/* -------------------------------------------------------------------------- */
+// Frontend
 
 export function ReactIcon(props: IconProps) {
   return (
@@ -144,9 +140,7 @@ export function GsapIcon(props: IconProps) {
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* Backend                                                                    */
-/* -------------------------------------------------------------------------- */
+// Backend
 
 export function NodeIcon(props: IconProps) {
   return (
@@ -200,9 +194,7 @@ export function RbacIcon(props: IconProps) {
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* Databases                                                                  */
-/* -------------------------------------------------------------------------- */
+// Databases
 
 export function MongoDbIcon(props: IconProps) {
   return (
@@ -240,9 +232,7 @@ export function PrismaIcon(props: IconProps) {
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* Tools                                                                      */
-/* -------------------------------------------------------------------------- */
+// Tools
 
 export function GitIcon(props: IconProps) {
   return (
@@ -310,9 +300,7 @@ export function VsCodeIcon(props: IconProps) {
   return <LetterMark label="VS" {...props} />;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Practices                                                                  */
-/* -------------------------------------------------------------------------- */
+// Practices
 
 export function ResponsiveIcon(props: IconProps) {
   return (
@@ -356,9 +344,7 @@ export function BilingualIcon(props: IconProps) {
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* Generic + group headers                                                    */
-/* -------------------------------------------------------------------------- */
+// Generic + group headers
 
 export function CodeIcon(props: IconProps) {
   return (

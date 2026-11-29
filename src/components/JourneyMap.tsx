@@ -19,16 +19,12 @@ const VB_H = 470;
 const RING_C = 2 * Math.PI * 17;
 /** Dwell at an intermediate station before gliding to the next (ms). */
 const PAUSE_MS = 2400;
-/** Longer hold on the final station before the route glides back to the start. */
+// Longer hold on the final station before the route glides back to the start
 const FINAL_PAUSE_MS = 4600;
 /** Grace period after hover/focus leaves before the journey resumes (ms). */
 const RESUME_DELAY_MS = 700;
 
-/*
- * Route path, station anchors and every decorative coordinate below are lifted
- * verbatim from the approved reference `map-preview.html`, so the in-app map
- * is pixel-for-pixel the same illustration.
- */
+// Route path, station anchors and every decorative coordinate below are lifted verbatim
 const ROUTE_D =
   'M71,414 C115,418 160,428 209,424 C290,418 340,352 402,353 C455,354 490,384 536,380 C610,374 700,352 690,290 C682,246 640,242 600,244 C560,246 525,244 490,240 C420,232 340,215 292,185 C270,170 285,150 320,142 C370,130 430,121 473,119';
 
@@ -303,7 +299,7 @@ const MapScene = memo(function MapScene() {
         ))}
       </g>
 
-      {/* sailboat — drifts gently on the river */}
+      {/* sailboat, drifts gently on the river */}
       <g className="map-boat">
         <g transform="translate(352,262)">
           <polygon points="0,0 0,-26 14,-2" fill="var(--map-sail)" />
@@ -347,7 +343,7 @@ function JourneyMapBase() {
 
   const total = stations.length;
 
-  /* --- animation engine refs (kept out of state to avoid per-frame renders) --- */
+  // animation engine refs (kept out of state to avoid per-frame renders)
   const metricsRef = useRef<Metrics | null>(null);
   const cur = useRef(0); // current travelled length along the route
   const activeRef = useRef(0);
@@ -363,7 +359,7 @@ function JourneyMapBase() {
   const stopLoopRef = useRef<() => void>(() => {});
   const goToRef = useRef<(index: number) => void>(() => {});
 
-  // Snap each anchor to its nearest point on the route once the path is mounted.
+  // Snap each anchor to its nearest point on the route once the path is mounted
   useLayoutEffect(() => {
     const path = routeRef.current;
     if (!path) return;
@@ -448,8 +444,7 @@ function JourneyMapBase() {
     }
 
     if (reduced) {
-      // Static: show the completed route on the final station. Selecting a
-      // station still reveals its card, but the line never animates.
+      // Static: show the completed route on the final station
       cur.current = len;
       activeRef.current = nodes.length - 1;
       setActive(nodes.length - 1);
@@ -680,7 +675,7 @@ function JourneyMapBase() {
               })}
             </g>
 
-            {/* signpost — decorative signpost marking the current chapter */}
+            {/* signpost, decorative signpost marking the current chapter */}
             <g className="sign" aria-hidden="true">
               <rect x="672" y="98" width="4" height="46" fill="var(--map-sign-post)" />
               <polygon points="640,74 696,74 708,82 696,90 640,90" fill="var(--map-sign)" />
@@ -725,7 +720,7 @@ function JourneyMapBase() {
 
         </div>
 
-        {/* info card — overlaid on wide screens, in normal flow under the map on mobile */}
+        {/* info card, overlaid on wide screens, in normal flow under the map on mobile */}
         <div className="journey-map__info" aria-live="polite" aria-atomic="true">
           <div key={active} className="card-in">
             <p className="d">

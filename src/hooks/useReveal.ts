@@ -3,7 +3,7 @@ import { gsap } from '../lib/gsap';
 import { useReducedMotion } from './useReducedMotion';
 
 interface RevealOptions {
-  /** Selector for children to stagger (default: `[data-reveal]`). */
+  // Selector for children to stagger (default: [data-reveal])
   selector?: string;
   y?: number;
   duration?: number;
@@ -11,11 +11,7 @@ interface RevealOptions {
   start?: string;
 }
 
-/**
- * Single reusable GSAP ScrollTrigger reveal. Animates `transform` only, fires
- * once, and is completely skipped when reduced motion is on. Opacity is never
- * touched so content is always fully visible (no reveal can leave it hidden).
- */
+// Single reusable GSAP ScrollTrigger reveal
 export function useReveal<T extends HTMLElement = HTMLDivElement>({
   selector = '[data-reveal]',
   y = 24,

@@ -3,7 +3,7 @@ import { Fragment } from 'react';
 interface SectionHeadingProps {
   eyebrow: string;
   title: string;
-  /** A word inside `title` to render in the accent color. */
+  // A word inside title to render in the accent color
   accent?: string;
   subtitle?: string;
   align?: 'start' | 'center';

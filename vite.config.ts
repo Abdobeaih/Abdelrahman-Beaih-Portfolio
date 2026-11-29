@@ -1,12 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
-/**
- * `vite preview` serves HTML without a charset in the Content-Type header, which
- * fails Lighthouse's `charset` best-practices audit even though `<meta charset>`
- * is present. Production hosts (Vercel/Netlify) send it correctly; this only
- * normalises the local preview so audits match production.
- */
+// vite preview serves HTML without a charset in the Content-Type header
 function previewCharset(): Plugin {
   return {
     name: 'preview-charset',
@@ -36,13 +31,7 @@ export default defineConfig({
     target: 'es2020',
     cssCodeSplit: true,
     sourcemap: false,
-    // three + fibre + drei live in their own lazily-fetched vendor chunks (only
-    // requested by the JourneyScene chunk), so they cache independently of the
-    // app code and never ship in the initial bundle.
-    // three/fibre/drei stay inside the lazily-imported JourneyScene chunk (they
-    // are only reachable through its dynamic import), so they are never part of
-    // the initial JS graph. That chunk is intentionally large; it is fetched
-    // one viewport before the journey section is seen.
+    // three + fibre + drei live in their own lazily-fetched vendor chunks
     chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {

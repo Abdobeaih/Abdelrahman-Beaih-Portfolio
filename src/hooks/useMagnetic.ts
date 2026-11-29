@@ -1,11 +1,7 @@
 import { useCallback, useRef, type MouseEvent } from 'react';
 import { useReducedMotion } from './useReducedMotion';
 
-/**
- * Magnetic hover: nudges an element up to `strength` px toward the cursor,
- * then releases on leave. Transform-only, disabled under reduced motion.
- * Returns a ref to attach to a wrapping element.
- */
+// Magnetic hover: nudges an element up to strength px toward the cursor
 export function useMagnetic<T extends HTMLElement = HTMLElement>(strength = 6) {
   const ref = useRef<T | null>(null);
   const reduced = useReducedMotion();

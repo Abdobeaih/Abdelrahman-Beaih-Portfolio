@@ -9,10 +9,7 @@ interface MarqueeProps {
   reverse?: boolean;
 }
 
-/**
- * Infinite horizontal keyword loop. The track is duplicated once and translated
- * -50% via CSS keyframes; hover pauses it. Purely decorative for AT.
- */
+// Infinite horizontal keyword loop
 export const Marquee = memo(function Marquee({ items, ariaLabel, reverse }: MarqueeProps) {
   const track = [...items, ...items];
   return (

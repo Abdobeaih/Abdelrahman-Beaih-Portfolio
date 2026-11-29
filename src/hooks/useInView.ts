@@ -7,11 +7,7 @@ interface InViewOptions {
   threshold?: number;
 }
 
-/**
- * Lightweight IntersectionObserver hook. Returns a ref to attach and whether
- * the element has entered the viewport. Falls back to "visible" when the API
- * is unavailable (SSR / very old browsers).
- */
+// Lightweight IntersectionObserver hook
 export function useInView<T extends HTMLElement = HTMLDivElement>({
   once = true,
   rootMargin = '0px 0px -12% 0px',

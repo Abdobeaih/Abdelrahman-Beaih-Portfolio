@@ -10,11 +10,7 @@ import { CameraRig } from './CameraRig';
 import { Dust } from './Dust';
 import { StationCard } from './StationCard';
 
-/**
- * Keeps the demand-frameloop canvas alive while the section is on screen, so
- * the pulse, particles, camera tween and tweens render. Stops rendering (0
- * frames) the moment the section scrolls away.
- */
+// Keeps the demand-frameloop canvas alive while the section is on screen, so the pulse
 function RenderLoop({ paused }: { paused: boolean }) {
   const invalidate = useThree((state) => state.invalidate);
   useEffect(() => {

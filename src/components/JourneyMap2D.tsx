@@ -14,7 +14,7 @@ import { StationCardContent } from './StationCardContent';
 const VB_HORIZONTAL = { w: 1000, h: 520 };
 const VB_VERTICAL = { w: 380, h: 1000 };
 
-/** For each target point, the path length where it is closest (viewBox units). */
+// For each target point, the path length where it is closest (viewBox units)
 function findNodeLengths(
   path: SVGPathElement,
   targets: { x: number; y: number }[],
@@ -49,11 +49,7 @@ export interface JourneyMap2DProps {
   isWide: boolean;
 }
 
-/**
- * The original, always-available SVG journey map. Doubles as the permanent
- * fallback for no-WebGL / reduced-motion / low-end devices and as the Suspense
- * fallback while the 3D chunk loads (DESIGN.md section 5B).
- */
+// The original, always-available SVG journey map
 function JourneyMap2DBase({ active, onSelect, reduced, isNarrow, isWide }: JourneyMap2DProps) {
   const { t, lang, dir } = useLang();
   const basePathRef = useRef<SVGPathElement | null>(null);
@@ -136,7 +132,7 @@ function JourneyMap2DBase({ active, onSelect, reduced, isNarrow, isWide }: Journ
         />
       </svg>
 
-      {/* Node layer (buttons stay above the card so every station is clickable). */}
+      {/* Node layer (buttons stay above the card so every station is clickable) */}
       <div className="absolute inset-0 z-20">
         {points.map((p, index) => {
           const isActive = index === active;
