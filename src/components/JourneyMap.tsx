@@ -81,13 +81,29 @@ function easeInOutCubic(t: number): number {
 /** Route length of the point closest to a target anchor (viewBox units). */
 function nearestLength(path: SVGPathElement, target: readonly [number, number]): number {
   const total = path.getTotalLength();
-  let best = 0;
-  let bestDist = Infinity;
-  for (let l = 0; l <= total; l += 1.5) {
+  const distAt = (l: number) => {
     const p = path.getPointAtLength(l);
-    const dist = (p.x - target[0]) ** 2 + (p.y - target[1]) ** 2;
-    if (dist < bestDist) {
-      bestDist = dist;
+    return (p.x - target[0]) ** 2 + (p.y - target[1]) ** 2;
+  };
+  // Coarse pass (every 6 units), then refine around the best hit on the old 1.5 grid
+  const COARSE = 6;
+  let coarseBest = 0;
+  let coarseDist = Infinity;
+  for (let l = 0; l <= total; l += COARSE) {
+    const d = distAt(l);
+    if (d < coarseDist) {
+      coarseDist = d;
+      coarseBest = l;
+    }
+  }
+  let best = coarseBest;
+  let bestDist = coarseDist;
+  const from = Math.max(0, coarseBest - COARSE);
+  const to = Math.min(total, coarseBest + COARSE);
+  for (let l = from; l <= to; l += 1.5) {
+    const d = distAt(l);
+    if (d < bestDist) {
+      bestDist = d;
       best = l;
     }
   }
@@ -726,7 +742,7 @@ function JourneyMapBase() {
             <p className="d">
               {pick(current.date, lang)} · {pick(current.city, lang)}
             </p>
-            <h3>{pick(current.role, lang)}</h3>
+            <h3 aria-level={2}>{pick(current.role, lang)}</h3>
             <p>{pick(current.organization, lang)}</p>
             <p className="desc">{pick(current.description, lang)}</p>
           </div>
